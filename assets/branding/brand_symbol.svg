@@ -1,0 +1,9 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="122" fill="#126B68"/>
+  <!-- Sahyadri Mountain Ridge -->
+  <path d="M82 317L195 143L276 246L348 174L430 317H82Z" fill="#A7C9BD" fill-opacity="0.38"/>
+  <!-- Flowing Godavari River Curve -->
+  <path d="M82 368C179 297 266 430 420 338" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round"/>
+  <!-- Forward-moving Transit Chevron -->
+  <path d="M276 184L410 256L276 307L317 256L276 184Z" fill="#D6A36A"/>
+</svg>

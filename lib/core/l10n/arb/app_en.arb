@@ -1,0 +1,228 @@
+{
+  "@@locale": "en",
+  "appName": "Nashik Transit",
+  "brandTagline": "Move Smart. Move Green.",
+  "navHome": "Home",
+  "navPlan": "Plan",
+  "navLiveMap": "Live Map",
+  "navRoutes": "Routes",
+  "navTickets": "Tickets",
+  "navSettings": "Settings",
+  "actionRetry": "Retry",
+  "actionCancel": "Cancel",
+  "actionContinue": "Continue",
+  "actionSkip": "Skip",
+  "actionGetStarted": "Get Started",
+  "actionSave": "Save",
+  "actionSearch": "Search",
+  "actionViewAll": "View all",
+  "actionOpenShowcase": "Design System Showcase",
+  "statusOnTime": "On time",
+  "statusDelayed": "Delayed",
+  "statusDisrupted": "Disrupted",
+  "etaMinutes": "{minutes} min",
+  "@etaMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "etaLive": "Live",
+  "etaScheduled": "Scheduled",
+  "languageTitle": "Language",
+  "languageChooseSubtitle": "Choose your preferred language for Nashik Transit",
+  "languagePreviewLabel": "Live Preview",
+  "languageEnglish": "English",
+  "languageMarathi": "मराठी",
+  "languageHindi": "हिन्दी",
+  "themeTitle": "Appearance",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "onboardingTitle1": "Live Bus Tracking",
+  "onboardingBody1": "Watch Citylink buses move in real time along Nashik corridors with accurate arrival ETAs.",
+  "onboardingTitle2": "Smart Journey Planner",
+  "onboardingBody2": "Compare direct and transfer routes between Nashik Road, CBS, Panchavati, College Road, and Satpur.",
+  "onboardingTitle3": "Go Green with EVs",
+  "onboardingBody3": "Spot zero-emission electric buses at a glance and travel cleaner across the Godavari valley.",
+  "homeGreetingMorning": "Good morning, Nashik",
+  "homeGreetingAfternoon": "Good afternoon, Nashik",
+  "homeGreetingEvening": "Good evening, Nashik",
+  "homeSearchHint": "Where to? Search route or stop",
+  "homeQuickPlan": "Plan Trip",
+  "homeQuickRoutes": "Routes",
+  "homeQuickLiveMap": "Live Map",
+  "homeQuickAlerts": "Alerts",
+  "homeNearbyStops": "Nearby Stops",
+  "homeUpcomingBuses": "Upcoming Buses",
+  "homeServiceAlerts": "Service Alerts",
+  "routesTitle": "Route Discovery",
+  "routesSearchHint": "Search route number or area",
+  "routesFilterAll": "All",
+  "routesFilterElectric": "Electric",
+  "routesFilterFavourites": "Favourites",
+  "routesEmptyTitle": "No matching routes",
+  "routesEmptyMessage": "Try clearing your search or switching route filters.",
+  "routeElectricBadge": "Electric",
+  "routeFrequency": "Every {minutes} min",
+  "@routeFrequency": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "routeFare": "Fare ₹{fare}",
+  "@routeFare": {
+    "placeholders": {
+      "fare": {
+        "type": "int"
+      }
+    }
+  },
+  "routeStopsCount": "{count} stops",
+  "@routeStopsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "routeTrackLive": "Track Live Bus",
+  "liveNextStop": "Next Stop",
+  "liveVehicleDetails": "Verified Vehicle Details",
+  "liveVehicleNumber": "Vehicle No.",
+  "liveOperator": "Operator",
+  "liveOccupancy": "Occupancy",
+  "liveAcStatus": "Air Conditioned",
+  "liveYes": "Yes",
+  "liveNo": "Standard",
+  "liveRouteProgress": "Route Progress",
+  "stopCodeLabel": "Stop ID: {code}",
+  "@stopCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "stopRoutesServing": "Routes Serving This Stop",
+  "stopLiveArrivals": "Live & Scheduled Arrivals",
+  "stopAccessibility": "Stop Accessibility",
+  "stopWheelchair": "Wheelchair Accessible",
+  "stopShelter": "Covered Shelter",
+  "stopDigitalBoard": "Digital Display",
+  "plannerOriginLabel": "From",
+  "plannerOriginHint": "Enter origin stop (e.g. CBS)",
+  "plannerDestLabel": "To",
+  "plannerDestHint": "Enter destination (e.g. College Road)",
+  "plannerSwap": "Swap origin and destination",
+  "plannerLeaveNow": "Leave now",
+  "plannerDepartAt": "Depart at",
+  "plannerFindRoutes": "Find Routes",
+  "plannerItineraries": "Suggested Itineraries",
+  "plannerTransfersNone": "Direct",
+  "plannerTransfersCount": "{count} transfer",
+  "@plannerTransfersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerWalkDuration": "{minutes} min walk",
+  "@plannerWalkDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerTotalDuration": "{minutes} min",
+  "@plannerTotalDuration": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "plannerEmptyTitle": "Plan your Nashik trip",
+  "plannerEmptyMessage": "Enter an origin and destination stop to compare routes and live ETAs.",
+  "errorGenericTitle": "Something went wrong",
+  "errorGenericMessage": "Unable to load transit data right now.",
+  "ticketsMyTickets": "My Tickets",
+  "ticketsActiveTab": "Active",
+  "ticketsHistoryTab": "History",
+  "ticketsBuyNew": "Buy Digital Ticket",
+  "ticketsStatusActive": "Active",
+  "ticketsStatusUsed": "Used",
+  "ticketsStatusExpired": "Expired",
+  "ticketsValidFor": "Valid for {time}",
+  "@ticketsValidFor": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "ticketsPassengers": "{count} passenger(s)",
+  "@ticketsPassengers": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketsQrHint": "Scan at bus validator • Screen brightness boosted",
+  "ticketsSelectRoute": "Select Route",
+  "ticketsPassengerCountLabel": "Passengers",
+  "ticketsFareSummary": "Fare Summary",
+  "ticketsPaymentMethod": "Payment Method (Mocked)",
+  "ticketsPayUpi": "UPI",
+  "ticketsPayCard": "Debit / Credit Card",
+  "ticketsPayWallet": "Transit Wallet",
+  "ticketsConfirmPay": "Confirm & Pay ₹{amount}",
+  "@ticketsConfirmPay": {
+    "placeholders": {
+      "amount": {
+        "type": "int"
+      }
+    }
+  },
+  "ticketsPurchaseSuccess": "Ticket Issued!",
+  "ticketsEmptyActive": "No active tickets",
+  "ticketsEmptyActiveMessage": "Purchase a digital ticket to board Citylink buses with a QR pass.",
+  "profileTitle": "Commuter Profile",
+  "profileSubtitle": "Nashik Citylink Passenger",
+  "savedPlacesTitle": "Saved Places",
+  "savedHome": "Home",
+  "savedWork": "Work",
+  "savedFavouritesTitle": "Favourite Routes & Stops",
+  "a11yTitle": "Accessibility",
+  "a11yLargerText": "Larger Text",
+  "a11yReducedMotion": "Reduced Motion",
+  "a11yHighContrast": "High-Contrast Mode",
+  "notifTitle": "Notification Preferences",
+  "notifArrivals": "Arrival Reminders",
+  "notifArrivalsDesc": "Local alerts when your saved bus is 5 minutes away",
+  "notifDisruptions": "Service Disruptions",
+  "notifDisruptionsDesc": "Diversions and delay notices for your routes",
+  "notifElectric": "Electric Fleet Updates",
+  "notifElectricDesc": "New zero-emission routes in Nashik",
+  "notifPushNote": "Local notifications active. Remote push integration is documented for production.",
+  "aboutTitle": "About & Privacy",
+  "aboutVersion": "Version {version} ({flavor})",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      },
+      "flavor": {
+        "type": "String"
+      }
+    }
+  },
+  "privacyPlaceholder": "Your travel preferences stay on-device. No personal location data is sold or shared.",
+  "offlineBannerText": "Offline mode — showing last known transit data"
+}

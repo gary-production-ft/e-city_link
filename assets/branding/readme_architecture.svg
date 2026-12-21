@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="100%" height="280" role="img" aria-label="Nashik Transit and City Link AI Architecture">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#071918"/>
+      <stop offset="100%" stop-color="#0e2a27"/>
+    </linearGradient>
+    <style>
+      .sig {
+        stroke-dasharray: 8 7;
+        animation: flow 2.4s linear infinite;
+      }
+      @keyframes flow {
+        from { stroke-dashoffset: 30; }
+        to { stroke-dashoffset: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .sig { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="280" rx="18" fill="url(#archBg)" stroke="#315c56" stroke-width="1.5"/>
+
+  <!-- Top Row: Flutter App Data Path -->
+  <text x="44" y="42" fill="#4bb5ae" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">FLUTTER PASSENGER APP (FEATURE-FIRST CLEAN ARCHITECTURE)</text>
+
+  <rect x="44" y="60" width="196" height="68" rx="14" fill="#126b68"/>
+  <text x="142" y="90" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Feature Screens</text>
+  <text x="142" y="110" text-anchor="middle" fill="#dff3ec" font-family="Inter, Arial, sans-serif" font-size="11.5">Home • Map • Tickets • AI</text>
+
+  <line x1="242" y1="94" x2="294" y2="94" stroke="#4bb5ae" stroke-width="2.5" class="sig"/>
+
+  <rect x="296" y="60" width="196" height="68" rx="14" fill="#133330" stroke="#4bb5ae" stroke-width="1.5"/>
+  <text x="394" y="90" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Riverpod Providers</text>
+  <text x="394" y="110" text-anchor="middle" fill="#a7c9bd" font-family="Inter, Arial, sans-serif" font-size="11.5">State, Locale &amp; A11y</text>
+
+  <line x1="494" y1="94" x2="546" y2="94" stroke="#4bb5ae" stroke-width="2.5" class="sig"/>
+
+  <rect x="548" y="60" width="210" height="68" rx="14" fill="#133330" stroke="#4bb5ae" stroke-width="1.5"/>
+  <text x="653" y="90" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="700">Domain Repositories</text>
+  <text x="653" y="110" text-anchor="middle" fill="#a7c9bd" font-family="Inter, Arial, sans-serif" font-size="11.5">Swappable Interfaces</text>
+
+  <line x1="760" y1="94" x2="812" y2="94" stroke="#d6a36a" stroke-width="2.5" class="sig"/>
+
+  <rect x="814" y="60" width="160" height="68" rx="14" fill="#1b3a35" stroke="#d6a36a" stroke-width="1.5"/>
+  <text x="894" y="90" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Mock Repos</text>
+  <text x="894" y="110" text-anchor="middle" fill="#f6cfa1" font-family="Inter, Arial, sans-serif" font-size="11">Demo / Offline</text>
+
+  <line x1="976" y1="94" x2="1014" y2="94" stroke="#a7c9bd" stroke-width="2.5" stroke-dasharray="4 4"/>
+
+  <rect x="1016" y="60" width="140" height="68" rx="14" fill="#f5f3ec"/>
+  <text x="1086" y="90" text-anchor="middle" fill="#1b2824" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">REST / WS</text>
+  <text x="1086" y="110" text-anchor="middle" fill="#44554f" font-family="Inter, Arial, sans-serif" font-size="11">Production API</text>
+
+  <!-- Bottom Row: City Link AI Gateway -->
+  <text x="44" y="168" fill="#4eba82" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" letter-spacing="1.6">CITY LINK AI GATEWAY (NODE.JS 24 • ZERO EXTERNAL DEPS • KEY SERVER-SIDE ONLY)</text>
+
+  <rect x="44" y="186" width="196" height="64" rx="14" fill="#102926" stroke="#4eba82" stroke-width="1.5"/>
+  <text x="142" y="213" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Liquid-Glass Orb</text>
+  <text x="142" y="232" text-anchor="middle" fill="#a9f0c9" font-family="Inter, Arial, sans-serif" font-size="11">STT → SSE → TTS</text>
+
+  <line x1="242" y1="218" x2="294" y2="218" stroke="#4eba82" stroke-width="2.5" class="sig"/>
+
+  <rect x="296" y="186" width="196" height="64" rx="14" fill="#133330" stroke="#4eba82" stroke-width="1.5"/>
+  <text x="394" y="213" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Safety &amp; Bypass</text>
+  <text x="394" y="232" text-anchor="middle" fill="#a7c9bd" font-family="Inter, Arial, sans-serif" font-size="11">112 • PII Mask • Quota</text>
+
+  <line x1="494" y1="218" x2="546" y2="218" stroke="#4eba82" stroke-width="2.5" class="sig"/>
+
+  <rect x="548" y="186" width="210" height="64" rx="14" fill="#133330" stroke="#4bb5ae" stroke-width="1.5"/>
+  <text x="653" y="213" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">gemini-3.5-flash-lite</text>
+  <text x="653" y="232" text-anchor="middle" fill="#a7c9bd" font-family="Inter, Arial, sans-serif" font-size="11">Primary Chat / Tools</text>
+
+  <line x1="760" y1="218" x2="812" y2="218" stroke="#4bb5ae" stroke-width="2.5" class="sig"/>
+
+  <rect x="814" y="186" width="160" height="64" rx="14" fill="#133330" stroke="#4bb5ae" stroke-width="1.5"/>
+  <text x="894" y="213" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">gemini-3.8-flash</text>
+  <text x="894" y="232" text-anchor="middle" fill="#a7c9bd" font-family="Inter, Arial, sans-serif" font-size="11">Secondary Fallback</text>
+
+  <line x1="976" y1="218" x2="1014" y2="218" stroke="#d6a36a" stroke-width="2.5" class="sig"/>
+
+  <rect x="1016" y="186" width="140" height="64" rx="14" fill="#1b3a35" stroke="#d6a36a" stroke-width="1.5"/>
+  <text x="1086" y="213" text-anchor="middle" fill="#fff" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">FAQ / Helpline</text>
+  <text x="1086" y="232" text-anchor="middle" fill="#f6cfa1" font-family="Inter, Arial, sans-serif" font-size="11">Final Safety Net</text>
+</svg>

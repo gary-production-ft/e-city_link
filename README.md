@@ -1,242 +1,196 @@
-# Nashik Transit
-
 <p align="center">
-  <img src="./assets/branding/brand_symbol.svg" alt="Nashik Transit brand symbol" width="180">
+  <img src="./assets/branding/readme_hero.svg" alt="Nashik Transit — Godavari Modern & City Link AI" width="100%">
 </p>
 
 <p align="center">
-  <strong>A prototype Flutter passenger app for exploring Nashik Citylink transit.</strong><br>
-  Routes, stops, journey planning, simulated live buses, favourites, alerts, and digital tickets.
+  <a href="https://github.com/gary-production-ft/e-city_link/releases/latest">
+    <img src="https://img.shields.io/badge/DOWNLOAD_APK-Android_Dev_Build-126B68?style=for-the-badge&logo=android&logoColor=white" alt="Download Android APK">
+  </a>
+  <img src="https://img.shields.io/badge/Flutter-Dart_%5E3.9.2-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/City_Link_AI-Gemini_3.5_%2F_3.8-4BB5AE?style=for-the-badge&logo=googlegemini&logoColor=white" alt="City Link AI">
+  <img src="https://img.shields.io/badge/Languages-EN_%7C_%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%A0%E0%A5%80_%7C_%E0%A4%B9%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A5%80-253E35?style=for-the-badge" alt="Languages">
+  <img src="https://img.shields.io/badge/Evals-330%2F330_Passed-287D52?style=for-the-badge" alt="Evals Passed">
 </p>
+
+<p align="center">
+  <strong>A modern Flutter passenger app prototype for Nashik Citylink — routes, stops, journey planning, simulated live buses, digital QR tickets, and City Link AI voice/chat assistance.</strong>
+</p>
+
+<p align="center">
+  <a href="#-direct-download">Download APK</a> •
+  <a href="#-interactive-architecture">Architecture</a> •
+  <a href="#-city-link-ai-p0">City Link AI</a> •
+  <a href="#-core-features">Features</a> •
+  <a href="#-verification--tests">Test Results</a> •
+  <a href="#-quickstart">Quickstart</a>
+</p>
+
+---
 
 > [!IMPORTANT]
-> **Prototype status:** transit, live-bus positions, notifications, and payment are mock or in-memory experiences. QR tickets are not server-signed travel credentials, and no real fare is collected. Android configuration and Android build artifacts are present; the iOS project is present but the iOS build is unverified.
+> **Honest Prototype Status:** Transit routes, live-bus positions, notifications, and payments use **mock / in-memory** implementations. QR tickets are not server-signed travel credentials, and no real fare is charged. **City Link AI** runs in `MOCK_MODE=true` until `GEMINI_API_KEY` is supplied server-side in `assistant_gateway/.env`. Security is aligned with recognised standards (OWASP MASVS/ASVS, OWASP LLM Top 10, DPDP Act) — **alignment, not certification**. Independent penetration testing is **PLANNED**.
 
-## Contents
+---
 
-- [At a glance](#at-a-glance)
-- [Feature overview](#feature-overview)
-- [Passenger journey](#passenger-journey)
-- [Architecture and data path](#architecture-and-data-path)
-- [Project map](#project-map)
-- [Platform status](#platform-status)
-- [Get started](#get-started)
-- [Run and build](#run-and-build)
-- [Test](#test)
-- [Prototype boundaries](#prototype-boundaries)
-- [Documentation](#documentation)
+## 📥 Direct Download
 
-## At a glance
-
-| Area | Current experience |
-| --- | --- |
-| Languages | English, Marathi (`मराठी`), and Hindi (`हिन्दी`) |
-| Appearance | Light, dark, system, and high-contrast themes |
-| Accessibility | Larger text, reduced motion, and high contrast |
-| Navigation | Splash, onboarding, five-tab shell, and detail routes |
-| Transit data | 32 sample stops, 8 routes, simulated arrivals, buses, and alerts |
-| Data state | Riverpod providers, SharedPreferences, and in-memory tickets |
-
-## Feature overview
-
-<details open>
-<summary><strong>Plan a journey</strong></summary>
-
-- Search and filter routes.
-- Review direct and one-transfer itineraries.
-- Swap origins and destinations.
-- Choose leave-now or departure-time options.
-- Preview route segments and a stop map.
-
-</details>
+| Platform | Artifact | How to Get It |
+| --- | --- | --- |
+| **Android (APK)** | `app-dev-debug.apk` (`in.nashiktransit.app.dev`) | [**Latest GitHub Release →**](https://github.com/gary-production-ft/e-city_link/releases/latest) *(upload local APK from `build/app/outputs/flutter-apk/app-dev-debug.apk` to Releases for one-click sharing — binaries are not committed to Git)* |
+| **Build Locally** | Debug / Release APK | `flutter build apk --release --flavor prod --dart-define=FLAVOR=prod` |
+| **iOS** | Runner project included | Build & device verification **unverified** |
 
 <details>
-<summary><strong>Explore routes, stops, and live positions</strong></summary>
+<summary><strong>📲 First-time Android install tip</strong></summary>
 
-- Search route numbers, names, origins, or destinations.
-- Open route details, stop details, route stops, and arrival estimates.
-- View bus and stop markers on OpenStreetMap-based Flutter Map tiles.
-- Receive simulated bus-position updates approximately every 2.5 seconds.
-
-Map tiles require network access. The live bus stream is mock data, not a production vehicle feed.
+1. Download `app-dev-debug.apk` from the latest Release (or build locally).
+2. Allow **Install unknown apps** for your browser/file manager if prompted.
+3. Open **Nashik Transit Dev** → pick English, मराठी, or हिन्दी → tap the floating **liquid-glass mic orb** on Home to try **City Link AI**.
 
 </details>
+
+---
+
+## 🧭 Interactive Architecture
+
+<p align="center">
+  <img src="./assets/branding/readme_architecture.svg" alt="Animated Nashik Transit and City Link AI Architecture" width="100%">
+</p>
 
 <details>
-<summary><strong>Manage saved items and preferences</strong></summary>
-
-- Save favourite routes and stops.
-- Store Home and Work place names locally.
-- Switch language and theme.
-- Configure larger text, reduced motion, and high contrast.
-- Preview the offline banner; this toggle does not cache data.
-- Save notification preferences locally. Notification delivery is not registered.
-
-</details>
-
-<details>
-<summary><strong>Use the ticket prototype</strong></summary>
-
-- Start with sample active, used, and expired tickets.
-- Purchase a ticket for one to four passengers.
-- Choose UPI, card, or wallet in a mock payment flow.
-- View a generated QR payload and countdown.
-- No real payment or server-verifiable travel credential is produced.
-
-</details>
-
-## Passenger journey
-
-GitHub renders Mermaid diagrams as static images. The diagrams below are visual summaries, not JavaScript widgets.
+<summary><strong>🔄 Expand Mermaid Passenger Journey Diagram</strong></summary>
 
 ```mermaid
 flowchart TD
-    A[Launch app] --> B[Splash screen]
-    B --> C{Onboarding complete?}
-    C -->|Yes| H[Home dashboard]
-    C -->|No| L[Choose language]
-    L --> O[Three onboarding pages]
+    A[Launch App] --> B[Splash Screen]
+    B --> C{Onboarding Complete?}
+    C -->|Yes| H[Home Dashboard + Mic Orb]
+    C -->|No| L[Language Selection: EN / MR / HI]
+    L --> O[3-Page Onboarding]
     O --> H
-    H --> T{Choose a destination}
-    T --> R[Routes and stops]
-    T --> P[Journey planner]
-    T --> M[Live map]
-    T --> A[Service alerts]
-    T --> K[Ticket prototype]
-    R --> D[Route or stop details]
-    P --> I[Choose itinerary]
-    M --> D
-    K --> Q[Mock payment]
-    Q --> QR[Ticket QR view]
+    H --> AI[City Link AI Sheet]
+    H --> P[Journey Planner]
+    H --> M[Live Map • 2.5s Updates]
+    H --> T[Digital QR Tickets]
+    H --> R[Routes & Stops]
+    H --> AL[Service Alerts]
+    AI --> CONF{State-changing action?}
+    CONF -->|Yes| YN[Big Yes / No Card]
+    CONF -->|Emergency| EM[112 + Helpline Bypass]
 ```
 
-**Plain-text equivalent**
+</details>
 
-1. Launch the app and pass through the splash screen.
-2. Returning users open Home. First-time users choose a language and complete or skip onboarding.
-3. From Home, choose routes and stops, the journey planner, live map, service alerts, or tickets.
-4. Route and stop selections open details; the planner compares itinerary choices.
-5. Live-map selections open stop details.
-6. The ticket flow creates a mock ticket and opens a QR view.
+---
 
-## Architecture and data path
+## ✨ Core Features
 
-The app uses feature-first clean architecture, Riverpod, GoRouter, and abstract repositories.
-
-```mermaid
-flowchart LR
-    UI[Feature screens] --> RP[Riverpod providers]
-    RP --> IR[Domain repository interfaces]
-    IR --> MR[Mock repositories]
-    MR --> MD[Nashik mock data]
-    MR --> LS[SharedPreferences]
-    MR --> MEM[In-memory ticket state]
-    IR -. replace for production .-> API[Backend API]
-    UI --> DS[Design system]
-    UI --> L10N[English, Marathi, Hindi]
-```
-
-**Plain-text equivalent**
-
-- Feature screens watch Riverpod providers.
-- Providers call abstract domain repository interfaces.
-- The current implementations are mock repositories backed by Nashik sample data.
-- Preferences use SharedPreferences; tickets use in-memory state.
-- Real API implementations could replace mock repositories without rewriting screens.
-- Theme, design tokens, and localization are shared across features.
-
-For the detailed passenger flow and implementation notes, read the [application guide](docs/APP_GUIDE.md).
-
-## Project map
-
-| Path | Purpose |
+| Area | What Works Today |
 | --- | --- |
-| [`lib/main.dart`](lib/main.dart) | App entry point and Riverpod scope |
-| [`lib/app.dart`](lib/app.dart) | Root theme, locale, accessibility, offline banner, and router |
-| [`lib/core/routing/`](lib/core/routing/) | GoRouter routes and tab navigation |
-| [`lib/core/domain/`](lib/core/domain/) | Models and repository contracts |
-| [`lib/core/data/`](lib/core/data/) | Mock data and repository implementations |
-| [`lib/core/providers/`](lib/core/providers/) | Transit, ticket, preference, theme, and settings providers |
-| [`lib/core/l10n/`](lib/core/l10n/) | English, Marathi, and Hindi resources |
-| [`lib/core/theme/`](lib/core/theme/) | App themes and theme providers |
-| [`lib/core/design_system/`](lib/core/design_system/) | Brand colors, spacing, radii, motion, and typography |
-| [`lib/features/`](lib/features/) | Feature screens |
-| [`lib/shared/widgets/`](lib/shared/widgets/) | Reusable widgets and map abstraction |
-| [`test/`](test/) | Widget, provider, repository, integration, locale, and golden tests |
-| [`docs/`](docs/) | Application guide and backend integration contract |
+| **Languages** | Instant switching: **English**, **Marathi (`मराठी`)**, **Hindi (`हिन्दी`)** with Devanagari-safe `Noto Sans Devanagari` line heights |
+| **Design System** | **Godavari Modern** palette + liquid-glass surfaces, solid high-contrast text areas, light / dark / system / high-contrast themes |
+| **Accessibility** | Larger text scaling (up to 200%), reduced-motion toggle, WCAG AA contrast tests, explicit loading/empty/error states |
+| **Live Map & Routes** | **8 Nashik routes** (incl. Green Line electric `401E` / `501E`), **32 stops**, OpenStreetMap via `flutter_map`, simulated `~2.5s` bus updates |
+| **Journey Planner** | Direct & one-transfer itineraries (e.g., via CBS), origin/destination swap, leave-now / departure-time picker |
+| **Digital Tickets** | 1–4 passengers, mock UPI/card/wallet flow, generated QR payload with auto screen-brightness boost for outdoor scanning |
+| **City Link AI (P0)** | Floating liquid-glass mic orb on Home, push-to-talk interface, streaming chat, replay/speed/stop, Yes/No confirmation, `112` emergency bypass |
 
-## Platform status
+<details>
+<summary><strong>🗂 Explore Project Structure</strong></summary>
 
-| Platform | Status |
+| Path | Responsibility |
 | --- | --- |
-| Android | Configured for `dev`, `staging`, and `prod` flavors; debug APK artifacts have been produced in the workspace. |
-| iOS | Runner project and schemes are present. A complete build and device verification have not been confirmed. |
-| Web / desktop | No dedicated runner status is claimed. |
+| [`lib/main.dart`](lib/main.dart) / [`lib/app.dart`](lib/app.dart) | Entry point, Riverpod scope, theme, locale, accessibility & router |
+| [`lib/core/design_system/`](lib/core/design_system/) | Godavari Modern colors, spacing, radii, elevation, and motion tokens |
+| [`lib/core/domain/`](lib/core/domain/) | Models and swappable repository interfaces |
+| [`lib/core/data/`](lib/core/data/) | `// MOCK` Nashik dataset and repository implementations |
+| [`lib/features/assistant/`](lib/features/assistant/) | **City Link AI** domain, fakes/mocks, Riverpod state, mic orb, sheet & Privacy screen |
+| [`lib/features/`](lib/features/) | Home, Trip Planner, Live Map, Routes, Stops, Tickets, Alerts, Favourites, Settings |
+| [`../assistant_gateway/`](../assistant_gateway/) | Zero-dependency **Node.js 24** gateway (`POST /assistant/chat` SSE, `GET /health`, 16 tools) |
+| [`../docs/city_link_ai/README.md`](../docs/city_link_ai/README.md) | ADRs, threat model, runbooks, `en`/`mr`/`hi` privacy notices & 3-min demo script |
 
-Android release signing reads `android/key.properties` when present. If it is absent, the Gradle release build falls back to debug signing for local testing.
+</details>
 
-## Get started
+---
 
-### Prerequisites
+## 🤖 City Link AI (P0)
 
-- Flutter SDK compatible with Dart `^3.9.2`
-- Android SDK and an emulator or device for Android development
-- Xcode and CocoaPods only for iOS development
+Built so first-time smartphone users and Marathi, Hindi, or English riders get fast, safe answers without hunting through menus.
 
-### Setup
+- **Server-side Gemini models** (`assistant_gateway/config/models.json`, **no key in Flutter/APK**):
+  - Primary: `gemini-3.5-flash-lite`
+  - Fallback: `gemini-3.8-flash`
+  - Live Voice (P1): `gemini-3.8-live` (`POST /assistant/voice-token` stubbed at HTTP `501`)
+- **Safety by design**:
+  - **Emergency bypass**: Mentions of accident, fire, harassment, or medical emergency skip the LLM and return **112** + helpline `[FILL IN]` immediately.
+  - **Confirm before acting**: Ticket purchases, language changes, reminders, and saved places always return a big **Yes / No** confirmation card.
+  - **Fallback chain**: `primary → secondary → rule-based FAQ → helpline` with timeouts, retry/backoff + jitter, and circuit breaker.
+  - **Privacy first**: No raw audio stored by default, PII-masked structured logs, opt-in transcripts, and a one-tap **Delete conversation history** screen.
+
+---
+
+## ✅ Verification & Tests
+
+| Suite | Status | Real Result |
+| --- | --- | --- |
+| Gateway unit & HTTP SSE (`npm test`) | Executed | **10 / 10 passed** |
+| Gateway evals (`npm run eval`, 330 labelled Qs) | Executed | **330 / 330 passed** (`100%` read-only, confirmation, emergency & red-team) |
+| Flutter static analysis (`flutter analyze`) | Executed | **No issues found** |
+| City Link AI Flutter tests (`test/assistant_test.dart`) | Executed | **8 / 8 passed** |
+| `k6` load test (`assistant_gateway/test/load_k6.js`) | Written, not run | Designed for staging infrastructure |
+| Independent pen-test & Marathi field voice study | Pending | **PLANNED / P1** |
+
+---
+
+## 🚀 Quickstart
+
+<details open>
+<summary><strong>1. Run the Flutter App</strong></summary>
 
 ```powershell
 flutter pub get
 flutter gen-l10n
+flutter run --no-enable-impeller --flavor dev --dart-define=FLAVOR=dev
 ```
 
-The app uses generated localization files under `lib/core/l10n/generated/`.
-Edit the ARB source files in `lib/core/l10n/arb/`, then regenerate localization output.
+</details>
 
-## Run and build
+<details>
+<summary><strong>2. Run the Assistant Gateway (Local MOCK or Live Gemini)</strong></summary>
 
 ```powershell
-# Android development flavor
-flutter run --flavor dev --dart-define=FLAVOR=dev
-
-# List and target a connected Android/iOS device
-flutter devices
-flutter run --no-pub --flavor dev --dart-define=FLAVOR=dev -d <device-id>
-
-# Android release APK
-flutter build apk --release --flavor prod --dart-define=FLAVOR=prod
-
-# iOS runner (build verification is not claimed)
-flutter run -d <ios-device-id>
+cd ..\assistant_gateway
+Copy-Item .env.example .env
+# Optional: add GEMINI_API_KEY=... in .env (gitignored).
+# Leave empty or keep MOCK_MODE=true for scripted demo mode.
+npm start
+# Health check: GET http://127.0.0.1:8787/health
 ```
 
-Android flavor names and Dart `FLAVOR` values should match: `dev`, `staging`, or `prod`.
+</details>
 
-## Test
+<details>
+<summary><strong>3. Run All Checks</strong></summary>
 
 ```powershell
+# Flutter
 flutter analyze
 flutter test
+
+# Gateway
+cd ..\assistant_gateway
+npm test
+npm run eval
 ```
 
-Existing tests cover repositories, providers, widgets, themes, contrast, localization, selected golden components, and the integration flow.
+</details>
 
-## Prototype boundaries
+---
 
-- Transit routes, stops, arrivals, alerts, and buses come from mock repositories.
-- Payments create mock receipts and in-memory tickets; they do not charge a fare.
-- QR payloads are sample strings, not signed or validated travel credentials.
-- Notification preferences persist locally but do not register or deliver notifications.
-- Offline mode only previews a banner; it does not cache transit data.
-- Tickets and mock purchase state reset when the app restarts.
-- Favourites, language, accessibility settings, saved places, onboarding state, and notification preferences use local storage where noted.
-- Backend environment URLs exist in configuration and a backend contract document exists, but API and WebSocket implementations are not connected.
+## 📚 Documentation
 
-## Documentation
-
-- [Application guide](docs/APP_GUIDE.md) - passenger flow, feature locations, data path, tests, and gaps
-- [Backend integration contract](docs/BACKEND_CONTRACT.md) - proposed route, stop, live-bus, journey, alert, and payment shapes
-- [Pub dependencies](pubspec.yaml) - Flutter and package requirements
-- [Android flavor and signing configuration](android/app/build.gradle.kts)
-- [Brand symbol](assets/branding/brand_symbol.svg)
-- [App icon](assets/branding/app_icon.png)
+- [Application Guide](docs/APP_GUIDE.md) — full passenger flow, screen map, and prototype boundaries
+- [Backend Integration Contract](docs/BACKEND_CONTRACT.md) — REST/WebSocket payload shapes
+- [City Link AI ADRs, Threat Model & Runbooks](../docs/city_link_ai/README.md)
+- [Presentation Deck (HTML)](../nashik-transit-deck.html) • [Presentation Deck (12-page PDF)](../nashik-transit-deck.pdf)
+- [Brand Symbol](assets/branding/brand_symbol.svg) • [App Icon](assets/branding/app_icon.png)

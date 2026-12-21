@@ -11,6 +11,9 @@ import '../../../core/l10n/l10n_extensions.dart';
 import '../../../core/providers/transit_providers.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../shared/widgets/widgets.dart';
+import '../../assistant/presentation/assistant_sheet.dart';
+import '../../assistant/presentation/widgets/liquid_glass_mic_orb.dart';
+import '../../assistant/providers/assistant_providers.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -35,8 +38,14 @@ class HomeScreen extends ConsumerWidget {
     final AsyncValue<List<BusStop>> nearbyAsync = ref.watch(nearbyStopsProvider);
     final AsyncValue<List<Bus>> busesAsync = ref.watch(liveBusesProvider);
     final AsyncValue<List<ServiceAlert>> alertsAsync = ref.watch(alertsProvider);
+    final AssistantState aiState = ref.watch(assistantControllerProvider);
 
     return Scaffold(
+      floatingActionButton: LiquidGlassMicOrb(
+        state: aiState.orbState,
+        soundLevel: aiState.soundLevel,
+        onTap: () => showCityLinkAiSheet(context),
+      ),
       appBar: AppBar(
         title: const BrandLogo(size: 32, showWordmark: true),
         actions: <Widget>[

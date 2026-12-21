@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="320" role="img" aria-label="Nashik Transit — Godavari Modern and City Link AI">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#061615"/>
+      <stop offset="52%" stop-color="#0d2c29"/>
+      <stop offset="100%" stop-color="#081c1a"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="15%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#4bb5ae" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#4bb5ae" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="86%" cy="78%" r="42%">
+      <stop offset="0%" stop-color="#d6a36a" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#d6a36a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.40"/>
+      <stop offset="50%" stop-color="#a7c9bd" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#4bb5ae" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#126b68"/>
+      <stop offset="50%" stop-color="#4bb5ae"/>
+      <stop offset="100%" stop-color="#4eba82"/>
+    </linearGradient>
+    <style>
+      .pulse {
+        animation: pulseGlow 3.2s ease-in-out infinite;
+        transform-origin: center;
+      }
+      .dash-flow {
+        stroke-dasharray: 12 10;
+        animation: dashMove 3.5s linear infinite;
+      }
+      .float-bus {
+        offset-path: path("M 80 245 Q 340 165 610 218 T 1120 120");
+        animation: rideRoute 9s ease-in-out infinite alternate;
+      }
+      @keyframes pulseGlow {
+        0%, 100% { opacity: 0.65; }
+        50% { opacity: 1; }
+      }
+      @keyframes dashMove {
+        from { stroke-dashoffset: 44; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes rideRoute {
+        from { offset-distance: 4%; }
+        to { offset-distance: 96%; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse, .dash-flow, .float-bus { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="320" rx="22" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="22" fill="url(#glow1)" class="pulse"/>
+  <rect width="1200" height="320" rx="22" fill="url(#glow2)"/>
+  <rect x="1.5" y="1.5" width="1197" height="317" rx="21" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+
+  <!-- Animated transit route curve -->
+  <path d="M 80 245 Q 340 165 610 218 T 1120 120" fill="none" stroke="url(#routeGrad)" stroke-width="4" stroke-linecap="round" opacity="0.45"/>
+  <path d="M 80 245 Q 340 165 610 218 T 1120 120" fill="none" stroke="#a7c9bd" stroke-width="2" class="dash-flow" opacity="0.8"/>
+
+  <!-- Stops -->
+  <circle cx="80" cy="245" r="7" fill="#f5f3ec" stroke="#126b68" stroke-width="3"/>
+  <circle cx="465" cy="197" r="6" fill="#4eba82" stroke="#081c1a" stroke-width="2"/>
+  <circle cx="835" cy="195" r="6" fill="#d6a36a" stroke="#081c1a" stroke-width="2"/>
+  <circle cx="1120" cy="120" r="7" fill="#f5f3ec" stroke="#4bb5ae" stroke-width="3"/>
+
+  <!-- Animated bus marker -->
+  <g class="float-bus">
+    <circle r="13" fill="#4bb5ae" opacity="0.28"/>
+    <circle r="7" fill="#4bb5ae" stroke="#ffffff" stroke-width="2"/>
+  </g>
+
+  <!-- Title & Branding -->
+  <text x="72" y="84" fill="#4bb5ae" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="2.5">GODAVARI MODERN • FLUTTER + CITY LINK AI</text>
+  <text x="72" y="148" fill="#f7faf9" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="60" font-weight="800" letter-spacing="-1.2">Nashik Transit</text>
+  <text x="72" y="186" fill="#c5ded6" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="400">Fast, calm, multilingual Citylink bus travel with voice &amp; chat assistance.</text>
+
+  <!-- Feature Pills -->
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="600">
+    <rect x="72" y="254" width="166" height="36" rx="18" fill="#0e2a27" stroke="#4bb5ae" stroke-opacity="0.45"/>
+    <text x="155" y="277" text-anchor="middle" fill="#eaf7f3">EN • मराठी • हिन्दी</text>
+
+    <rect x="252" y="254" width="176" height="36" rx="18" fill="#0e2a27" stroke="#a7c9bd" stroke-opacity="0.35"/>
+    <text x="340" y="277" text-anchor="middle" fill="#eaf7f3">8 Routes • 32 Stops</text>
+
+    <rect x="442" y="254" width="186" height="36" rx="18" fill="#126b68" stroke="#a7c9bd" stroke-opacity="0.55"/>
+    <text x="535" y="277" text-anchor="middle" fill="#ffffff">City Link AI • Ready</text>
+
+    <rect x="642" y="254" width="166" height="36" rx="18" fill="#f5f3ec"/>
+    <text x="725" y="277" text-anchor="middle" fill="#1b2824">WCAG AA Contrast</text>
+  </g>
+</svg>

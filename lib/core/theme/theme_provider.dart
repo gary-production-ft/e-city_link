@@ -17,7 +17,7 @@ class ThemeModeNotifier extends Notifier<ThemeMode> {
     final String? saved = prefs.getString(_key);
     if (saved == null) return;
     final ThemeMode mode = ThemeMode.values.firstWhere(
-      (ThemeMode m) => m.name == saved,
+      (m) => m.name == saved,
       orElse: () => ThemeMode.system,
     );
     if (mode != state) {

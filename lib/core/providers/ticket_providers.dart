@@ -88,7 +88,7 @@ class TicketsNotifier extends Notifier<List<DigitalTicket>> {
     if (raw == null || raw.isEmpty) return;
     final List<dynamic> decoded = jsonDecode(raw) as List<dynamic>;
     state = decoded
-        .map((dynamic e) => DigitalTicket.fromJson(e as Map<String, dynamic>))
+        .map((e) => DigitalTicket.fromJson(e as Map<String, dynamic>))
         .toList(growable: false);
   }
 

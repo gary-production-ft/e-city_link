@@ -63,7 +63,7 @@ class DigitalTicket {
       purchasedAt: DateTime.parse(json['purchasedAt'] as String),
       validUntil: DateTime.parse(json['validUntil'] as String),
       status: TicketStatus.values.firstWhere(
-        (TicketStatus s) => s.name == json['status'],
+        (s) => s.name == json['status'],
         orElse: () => TicketStatus.active,
       ),
       qrPayload: json['qrPayload'] as String,

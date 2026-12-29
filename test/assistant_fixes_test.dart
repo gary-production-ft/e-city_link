@@ -42,7 +42,7 @@ void main() {
       routes: <RouteBase>[
         GoRoute(
           path: '/',
-          builder: (BuildContext context, _) => Scaffold(
+          builder: (context, _) => Scaffold(
             body: Center(
               child: ElevatedButton(
                 onPressed: () => showCityLinkAiSheet(context),

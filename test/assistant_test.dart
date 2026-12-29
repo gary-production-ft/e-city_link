@@ -135,7 +135,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('City Link AI'), findsOneWidget);
       expect(find.text('Next bus'), findsOneWidget);
-      expect(find.text('Talk to a person (112 / [FILL IN])'), findsOneWidget);
+      expect(find.text('Talk to a person (112)'), findsOneWidget);
 
       await tester.pumpWidget(
         ProviderScope(

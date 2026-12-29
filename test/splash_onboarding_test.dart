@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   testWidgets(
     'SplashScreen navigates to home when onboarding_completed is true',
-    (WidgetTester tester) async {
+    (tester) async {
       SharedPreferences.setMockInitialValues(<String, Object>{
         'onboarding_completed': true,
       });

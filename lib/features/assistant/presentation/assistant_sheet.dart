@@ -7,7 +7,7 @@ import '../../../../core/config/app_config.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_radius.dart';
 import '../../../../core/design_system/app_spacing.dart';
-import '../../../../core/l10n/l10n_extensions.dart';
+import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../domain/assistant_models.dart';
@@ -143,17 +143,34 @@ class _AssistantSheetState extends ConsumerState<AssistantSheet> {
                       child: OutlinedButton.icon(
                         icon: const Icon(LucideIcons.phoneCall, size: 18),
                         label: Text(
-                          AppConfig.hasHelplineNumber
-                              ? '${context.l10n.assistantTalkToPerson112} / ${AppConfig.helplineNumber}'
-                              : context.l10n.assistantTalkToPerson112,
+                          () {
+                            final AppLocalizations? l10n =
+                                Localizations.of<AppLocalizations>(
+                              context,
+                              AppLocalizations,
+                            );
+                            final String base =
+                                l10n?.assistantTalkToPerson112 ??
+                                    'Talk to a person (112)';
+                            return AppConfig.hasHelplineNumber
+                                ? '$base / ${AppConfig.helplineNumber}'
+                                : base;
+                          }(),
                         ),
                         onPressed: () {
+                          final AppLocalizations? l10n =
+                              Localizations.of<AppLocalizations>(
+                            context,
+                            AppLocalizations,
+                          );
+                          final String base = l10n?.assistantEmergency112 ??
+                              'Emergency: 112';
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
                                 AppConfig.hasHelplineNumber
-                                    ? '${context.l10n.assistantEmergency112} • ${AppConfig.helplineNumber}'
-                                    : context.l10n.assistantEmergency112,
+                                    ? '$base • ${AppConfig.helplineNumber}'
+                                    : base,
                               ),
                             ),
                           );

@@ -8,7 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   testWidgets(
     'Larger text setting does not override a larger system text scale',
-    (WidgetTester tester) async {
+    (tester) async {
       SharedPreferences.setMockInitialValues(<String, Object>{
         'a11y_larger_text': true,
       });
@@ -20,9 +20,9 @@ void main() {
       await tester.pumpWidget(
         UncontrolledProviderScope(
           container: container,
-          child: MediaQuery(
-            data: const MediaQueryData(textScaler: TextScaler.linear(1.5)),
-            child: const NashikTransitApp(),
+          child: const MediaQuery(
+            data: MediaQueryData(textScaler: TextScaler.linear(1.5)),
+            child: NashikTransitApp(),
           ),
         ),
       );

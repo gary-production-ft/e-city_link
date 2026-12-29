@@ -114,11 +114,12 @@ class MockAssistantRepository implements AssistantRepository {
               ? 'रूट 401E का किराया ₹30 है। भुगतान स्क्रीन खोलने से पहले हाँ या नहीं चुनें।'
               : 'Route 401E costs ₹30. Tap Yes below before I open the payment screen.';
     } else if (RegExp(r'cbs|bus|बस|next|कधी|कब').hasMatch(lower)) {
+      final ({String stop, int minutes, String route}) eta = _etaForQuery(lower);
       reply = lang == 'mr'
-          ? 'CBS वरून पुढची बस 401E (कॉलेज रोड) 4 मिनिटांत येत आहे.'
+          ? '${eta.stop} साठी पुढची बस ${eta.route} ${eta.minutes} मिनिटांत येत आहे (Demo).'
           : lang == 'hi'
-              ? 'CBS से अगली बस 401E (कॉलेज रोड) 4 मिनट में आ रही है।'
-              : 'Next bus from CBS is 401E to College Road in 4 minutes.';
+              ? '${eta.stop} के लिए अगली बस ${eta.route} ${eta.minutes} मिनट में आ रही है (Demo)।'
+              : 'Next bus for ${eta.stop} is ${eta.route} in ${eta.minutes} minutes (Demo).';
     } else if (RegExp(r'fare|price|भाडे|किराया').hasMatch(lower)) {
       reply = lang == 'mr'
           ? 'रूट 401E चे भाडे ₹30 आणि रूट 204A चे भाडे ₹15 आहे.'
@@ -142,5 +143,24 @@ class MockAssistantRepository implements AssistantRepository {
       language: lang,
       confirmation: confirmation,
     );
+  }
+
+  ({String stop, int minutes, String route}) _etaForQuery(String lower) {
+    if (lower.contains('college')) {
+      return (stop: 'College Road', minutes: 6, route: '204A');
+    }
+    if (lower.contains('nashik road') || lower.contains('nashik rd')) {
+      return (stop: 'Nashik Road', minutes: 8, route: '101');
+    }
+    if (lower.contains('gangapur')) {
+      return (stop: 'Gangapur Road', minutes: 7, route: '204A');
+    }
+    if (lower.contains('satpur')) {
+      return (stop: 'Satpur', minutes: 9, route: '401E');
+    }
+    if (lower.contains('panchavati')) {
+      return (stop: 'Panchavati', minutes: 5, route: '102');
+    }
+    return (stop: 'CBS', minutes: 4, route: '401E');
   }
 }

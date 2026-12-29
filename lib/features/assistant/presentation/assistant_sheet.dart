@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_radius.dart';
 import '../../../../core/design_system/app_spacing.dart';
+import '../../../../core/routing/app_routes.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../domain/assistant_models.dart';
 import '../providers/assistant_providers.dart';
@@ -202,8 +204,15 @@ class _AssistantSheetState extends ConsumerState<AssistantSheet> {
                             onReplay: () => controller.replayMessage(msg),
                             onStop: controller.stopSpeaking,
                             onSpeedChange: controller.setSpeechRate,
-                            onConfirm: (accepted) =>
-                                controller.resolveConfirmation(msg.id, accepted),
+                            onConfirm: (accepted) {
+                              controller.resolveConfirmation(msg.id, accepted);
+                              if (accepted &&
+                                  msg.confirmation?.action ==
+                                      'prepare_ticket_purchase') {
+                                Navigator.of(context).pop();
+                                context.goNamed(AppRoutes.ticketsName);
+                              }
+                            },
                           );
                         },
                       ),

@@ -32,11 +32,13 @@ class NashikTransitApp extends ConsumerWidget {
       routerConfig: router,
       builder: (context, child) {
         final MediaQueryData mq = MediaQuery.of(context);
+        final TextScaler effectiveTextScaler =
+            a11y.largerText && mq.textScaler.scale(1.0) < 1.25
+                ? const TextScaler.linear(1.25)
+                : mq.textScaler;
         final MediaQueryData adjusted = mq.copyWith(
           disableAnimations: a11y.reducedMotion || mq.disableAnimations,
-          textScaler: a11y.largerText
-              ? const TextScaler.linear(1.25)
-              : mq.textScaler,
+          textScaler: effectiveTextScaler,
         );
 
         return MediaQuery(

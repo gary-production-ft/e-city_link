@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/providers/settings_providers.dart';
-import '../data/fake_speech_services.dart';
+import '../data/device_speech_services.dart';
 import '../data/mock_assistant_repository.dart';
 import '../domain/assistant_interfaces.dart';
 import '../domain/assistant_models.dart';
 
 final Provider<SpeechRecognizer> speechRecognizerProvider =
-    Provider<SpeechRecognizer>((ref) => FakeSpeechRecognizer());
+    Provider<SpeechRecognizer>((ref) => DeviceSpeechRecognizer());
 
 final Provider<SpeechSynthesizer> speechSynthesizerProvider =
-    Provider<SpeechSynthesizer>((ref) => FakeSpeechSynthesizer());
+    Provider<SpeechSynthesizer>((ref) => DeviceSpeechSynthesizer());
 
 final Provider<AssistantRepository> assistantRepositoryProvider =
     Provider<AssistantRepository>((ref) => MockAssistantRepository());

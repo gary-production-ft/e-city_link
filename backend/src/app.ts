@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { createAdapters, type AdapterRegistry } from './adapters/registry.js';
 import { env } from './config/env.js';
 import { signJwt, verifyJwt, type AuthUser, type UserRole } from './services/auth_service.js';
+import { handleAssistantChat } from './services/assistant_service.js';
 import { qrService } from './services/qr_service.js';
 
 export interface AppDependencies {
@@ -19,6 +20,26 @@ const PASS_FARES_INR: Record<'daily' | 'monthly' | 'student', number> = {
 export function buildApp(deps: AppDependencies = {}): FastifyInstance {
   const app = Fastify({ logger: env.NODE_ENV !== 'test' });
   const adapters = deps.adapters ?? createAdapters();
+
+  // Security headers & simple per-IP rate limiter (OWASP ASVS)
+  const rateCounts = new Map<string, { count: number; resetAt: number }>();
+  app.addHook('onRequest', async (req, reply) => {
+    reply.header('X-Content-Type-Options', 'nosniff');
+    reply.header('X-Frame-Options', 'DENY');
+    reply.header('Referrer-Policy', 'no-referrer');
+
+    const ip = req.ip || 'unknown';
+    const now = Date.now();
+    const entry = rateCounts.get(ip);
+    if (!entry || entry.resetAt < now) {
+      rateCounts.set(ip, { count: 1, resetAt: now + 60_000 });
+    } else {
+      entry.count++;
+      if (entry.count > 120) {
+        return reply.code(429).send({ error: 'Too many requests' });
+      }
+    }
+  });
 
   // In-memory store for simulator/test mode (mirrors 001_init.sql tables)
   const users = new Map<string, AuthUser>();
@@ -175,6 +196,17 @@ export function buildApp(deps: AppDependencies = {}): FastifyInstance {
     alerts,
     isDemo: adapters.transit.isDemo,
   }));
+
+  app.post('/v1/assistant/chat', async (req, reply) => {
+    const body = z
+      .object({
+        message: z.string().min(1).max(500),
+        language: z.enum(['en', 'mr', 'hi']).default('en'),
+      })
+      .safeParse(req.body);
+    if (!body.success) return reply.code(400).send({ error: 'Invalid message' });
+    return handleAssistantChat(adapters.transit, body.data);
+  });
 
   // --- Auth (M4) ---
   app.post('/v1/auth/otp/request', async (req, reply) => {

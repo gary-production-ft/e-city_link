@@ -7,3 +7,5 @@
 -keep class io.flutter.** { *; }
 -keep class io.flutter.plugins.** { *; }
 -dontwarn com.google.errorprone.annotations.**
+
+-dontwarn com.google.android.play.core.**

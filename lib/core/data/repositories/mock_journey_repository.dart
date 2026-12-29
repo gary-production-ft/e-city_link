@@ -18,8 +18,11 @@ class MockJourneyRepository implements JourneyRepository {
       return const <JourneyPlan>[];
     }
 
-    final BusStop originStop = _matchStop(originQuery) ?? NashikMockData.stops.first;
-    final BusStop destStop = _matchStop(destQuery) ?? NashikMockData.stops[6];
+    final BusStop? originStop = _matchStop(originQuery);
+    final BusStop? destStop = _matchStop(destQuery);
+    if (originStop == null || destStop == null) {
+      return const <JourneyPlan>[];
+    }
 
     if (originStop.id == destStop.id) {
       return const <JourneyPlan>[];

@@ -62,8 +62,10 @@ class MockLiveBusRepository implements LiveBusRepository {
 
       if (nextStop == null || currentStop == null) continue;
 
-      // Interpolate smoothly between current stop and next stop
-      final double progress = (_tickCount % 4) / 4.0;
+      // Interpolate smoothly between current stop and next stop.
+      // When _tickCount % 4 == 0, the bus has arrived at nextStop (progress = 1.0).
+      final int step = _tickCount % 4;
+      final double progress = step == 0 ? 1.0 : step / 4.0;
       final double lat = currentStop.location.latitude +
           (nextStop.location.latitude - currentStop.location.latitude) *
               progress;
@@ -71,8 +73,7 @@ class MockLiveBusRepository implements LiveBusRepository {
           (nextStop.location.longitude - currentStop.location.longitude) *
               progress;
 
-      final int newStopIdx =
-          progress == 0.0 ? nextStopIdx : bus.currentStopIndex;
+      final int newStopIdx = step == 0 ? nextStopIdx : bus.currentStopIndex;
       final int upcomingIdx = (newStopIdx + 1) % totalStops;
       final String upcomingId = route.stopIds[upcomingIdx];
       final BusStop? upcomingStop = NashikMockData.findStop(upcomingId);

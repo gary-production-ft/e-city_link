@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/repositories/mock_payment_repository.dart';
 import '../domain/models/digital_ticket.dart';
@@ -7,10 +10,13 @@ import '../domain/repositories/payment_repository.dart';
 final Provider<PaymentRepository> paymentRepositoryProvider =
     Provider<PaymentRepository>((ref) => MockPaymentRepository());
 
-/// Manages active and historical digital tickets in memory for the prototype.
+/// Manages active and historical digital tickets, persisted in SharedPreferences.
 class TicketsNotifier extends Notifier<List<DigitalTicket>> {
+  static const String _key = 'saved_tickets';
+
   @override
   List<DigitalTicket> build() {
+    _restore();
     final DateTime now = DateTime.now();
     return <DigitalTicket>[
       DigitalTicket(
@@ -72,7 +78,26 @@ class TicketsNotifier extends Notifier<List<DigitalTicket>> {
               method: method,
             );
     state = <DigitalTicket>[receipt.ticket, ...state];
+    await _persist(state);
     return receipt;
+  }
+
+  Future<void> _restore() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String? raw = prefs.getString(_key);
+    if (raw == null || raw.isEmpty) return;
+    final List<dynamic> decoded = jsonDecode(raw) as List<dynamic>;
+    state = decoded
+        .map((dynamic e) => DigitalTicket.fromJson(e as Map<String, dynamic>))
+        .toList(growable: false);
+  }
+
+  Future<void> _persist(List<DigitalTicket> tickets) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    final String encoded = jsonEncode(
+      tickets.map((DigitalTicket t) => t.toJson()).toList(growable: false),
+    );
+    await prefs.setString(_key, encoded);
   }
 }
 

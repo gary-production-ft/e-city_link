@@ -38,4 +38,35 @@ class DigitalTicket {
     if (now.isAfter(validUntil)) return TicketStatus.expired;
     return TicketStatus.active;
   }
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'id': id,
+        'routeId': routeId,
+        'routeNumber': routeNumber,
+        'routeName': routeName,
+        'farePerPassengerInr': farePerPassengerInr,
+        'passengerCount': passengerCount,
+        'purchasedAt': purchasedAt.toIso8601String(),
+        'validUntil': validUntil.toIso8601String(),
+        'status': status.name,
+        'qrPayload': qrPayload,
+      };
+
+  factory DigitalTicket.fromJson(Map<String, dynamic> json) {
+    return DigitalTicket(
+      id: json['id'] as String,
+      routeId: json['routeId'] as String,
+      routeNumber: json['routeNumber'] as String,
+      routeName: json['routeName'] as String,
+      farePerPassengerInr: json['farePerPassengerInr'] as int,
+      passengerCount: json['passengerCount'] as int,
+      purchasedAt: DateTime.parse(json['purchasedAt'] as String),
+      validUntil: DateTime.parse(json['validUntil'] as String),
+      status: TicketStatus.values.firstWhere(
+        (TicketStatus s) => s.name == json['status'],
+        orElse: () => TicketStatus.active,
+      ),
+      qrPayload: json['qrPayload'] as String,
+    );
+  }
 }

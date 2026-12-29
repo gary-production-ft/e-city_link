@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons/lucide_icons.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_radius.dart';
 import '../../../../core/design_system/app_spacing.dart';
@@ -138,12 +139,18 @@ class _AssistantSheetState extends ConsumerState<AssistantSheet> {
                     Expanded(
                       child: OutlinedButton.icon(
                         icon: const Icon(LucideIcons.phoneCall, size: 18),
-                        label: const Text('Talk to a person (112 / [FILL IN])'),
+                        label: Text(
+                          AppConfig.hasHelplineNumber
+                              ? 'Talk to a person (112 / ${AppConfig.helplineNumber})'
+                              : 'Talk to a person (112)',
+                        ),
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
+                            SnackBar(
                               content: Text(
-                                'Emergency: 112 • Citylink Helpline: [FILL IN]',
+                                AppConfig.hasHelplineNumber
+                                    ? 'Emergency: 112 • Citylink Helpline: ${AppConfig.helplineNumber}'
+                                    : 'Emergency: 112',
                               ),
                             ),
                           );

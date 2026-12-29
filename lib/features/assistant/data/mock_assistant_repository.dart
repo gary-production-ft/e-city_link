@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import '../domain/assistant_interfaces.dart';
+import '../../../core/config/app_config.dart';
 import '../domain/assistant_models.dart';
 
 // MOCK: Local offline-capable fallback matching the Node gateway's contract.
@@ -41,23 +42,33 @@ class MockAssistantRepository implements AssistantRepository {
     final String lower = safeMsg.toLowerCase();
 
     if (_emergencyPattern.hasMatch(safeMsg)) {
+      final String helplineSuffixMr = AppConfig.hasHelplineNumber
+          ? ' Citylink हेल्पलाइन ${AppConfig.helplineNumber} उपलब्ध आहे.'
+          : '';
+      final String helplineSuffixHi = AppConfig.hasHelplineNumber
+          ? ' Citylink हेल्पलाइन ${AppConfig.helplineNumber} उपलब्ध है।'
+          : '';
+      final String helplineSuffixEn = AppConfig.hasHelplineNumber
+          ? ' You can also call the Citylink helpline at ${AppConfig.helplineNumber}.'
+          : '';
       final String reply = lang == 'mr'
-          ? 'तातडीच्या मदतीसाठी लगेच 112 वर कॉल करा. Citylink हेल्पलाइन [FILL IN] उपलब्ध आहे.'
+          ? 'तातडीच्या मदतीसाठी लगेच 112 वर कॉल करा.$helplineSuffixMr'
           : lang == 'hi'
-              ? 'तुरंत मदद के लिए 112 पर कॉल करें। Citylink हेल्पलाइन [FILL IN] उपलब्ध है।'
-              : 'For immediate help, call 112 right now. You can also call the Citylink helpline at [FILL IN].';
+              ? 'तुरंत मदद के लिए 112 पर कॉल करें।$helplineSuffixHi'
+              : 'For immediate help, call 112 right now.$helplineSuffixEn';
       yield AssistantStreamChunk(
         delta: reply,
         isDone: true,
         language: lang,
         isEmergency: true,
-        actions: const <AssistantAction>[
-          AssistantAction(type: 'call', label: 'Call 112', value: '112'),
-          AssistantAction(
-            type: 'call',
-            label: 'Helpline [FILL IN]',
-            value: '[FILL IN]',
-          ),
+        actions: <AssistantAction>[
+          const AssistantAction(type: 'call', label: 'Call 112', value: '112'),
+          if (AppConfig.hasHelplineNumber)
+            AssistantAction(
+              type: 'call',
+              label: 'Helpline ${AppConfig.helplineNumber}',
+              value: AppConfig.helplineNumber,
+            ),
         ],
       );
       return;

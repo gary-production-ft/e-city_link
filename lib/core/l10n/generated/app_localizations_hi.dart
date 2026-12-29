@@ -456,4 +456,16 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get offlineBannerText =>
       'ऑफ़लाइन मोड — अंतिम ज्ञात डेटा दिखाया जा रहा है';
+
+  @override
+  String get demoBadge => 'डेमो';
+
+  @override
+  String get demoDataNotice => 'सिम्युलेटेड डेमो डेटा';
+
+  @override
+  String get assistantTalkToPerson112 => 'व्यक्ति से बात करें (112)';
+
+  @override
+  String get assistantEmergency112 => 'आपातकालीन: 112';
 }

@@ -224,5 +224,9 @@
     }
   },
   "privacyPlaceholder": "Your travel preferences stay on-device. No personal location data is sold or shared.",
-  "offlineBannerText": "Offline mode — showing last known transit data"
+  "offlineBannerText": "Offline mode — showing last known transit data",
+  "demoBadge": "Demo",
+  "demoDataNotice": "Simulated demo data",
+  "assistantTalkToPerson112": "Talk to a person (112)",
+  "assistantEmergency112": "Emergency: 112"
 }

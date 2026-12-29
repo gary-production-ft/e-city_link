@@ -7,6 +7,7 @@ import '../../../../core/config/app_config.dart';
 import '../../../../core/design_system/app_colors.dart';
 import '../../../../core/design_system/app_radius.dart';
 import '../../../../core/design_system/app_spacing.dart';
+import '../../../../core/l10n/l10n_extensions.dart';
 import '../../../../core/routing/app_routes.dart';
 import '../../../../shared/widgets/widgets.dart';
 import '../domain/assistant_models.dart';
@@ -143,16 +144,16 @@ class _AssistantSheetState extends ConsumerState<AssistantSheet> {
                         icon: const Icon(LucideIcons.phoneCall, size: 18),
                         label: Text(
                           AppConfig.hasHelplineNumber
-                              ? 'Talk to a person (112 / ${AppConfig.helplineNumber})'
-                              : 'Talk to a person (112)',
+                              ? '${context.l10n.assistantTalkToPerson112} / ${AppConfig.helplineNumber}'
+                              : context.l10n.assistantTalkToPerson112,
                         ),
                         onPressed: () {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text(
                                 AppConfig.hasHelplineNumber
-                                    ? 'Emergency: 112 • Citylink Helpline: ${AppConfig.helplineNumber}'
-                                    : 'Emergency: 112',
+                                    ? '${context.l10n.assistantEmergency112} • ${AppConfig.helplineNumber}'
+                                    : context.l10n.assistantEmergency112,
                               ),
                             ),
                           );

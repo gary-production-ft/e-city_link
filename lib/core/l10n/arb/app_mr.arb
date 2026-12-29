@@ -137,5 +137,9 @@
   "aboutTitle": "माहिती आणि गोपनीयता",
   "aboutVersion": "आवृत्ती {version} ({flavor})",
   "privacyPlaceholder": "तुमची प्रवास प्राधान्ये तुमच्या डिव्हाइसवरच राहतात. कोणतीही वैयक्तिक माहिती विकली जात नाही.",
-  "offlineBannerText": "ऑफलाइन मोड — शेवटचा उपलब्ध डेटा दर्शवत आहे"
+  "offlineBannerText": "ऑफलाइन मोड — शेवटचा उपलब्ध डेटा दर्शवत आहे",
+  "demoBadge": "डेमो",
+  "demoDataNotice": "सिम्युलेटेड डेमो डेटा",
+  "assistantTalkToPerson112": "व्यक्तीशी बोला (112)",
+  "assistantEmergency112": "आपत्कालीन: 112"
 }

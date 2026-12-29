@@ -33,7 +33,18 @@ class _LiveMapScreenState extends ConsumerState<LiveMapScreen> {
     final AsyncValue<List<BusStop>> stopsAsync = ref.watch(stopsProvider);
 
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navLiveMap)),
+      appBar: AppBar(
+        title: Text(l10n.navLiveMap),
+        actions: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(right: AppSpacing.md),
+            child: Chip(
+              label: Text(l10n.demoBadge),
+              visualDensity: VisualDensity.compact,
+            ),
+          ),
+        ],
+      ),
       body: busesAsync.when(
         loading: () => const Padding(
           padding: EdgeInsets.all(AppSpacing.pagePadding),

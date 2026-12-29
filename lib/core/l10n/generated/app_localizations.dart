@@ -927,6 +927,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Offline mode — showing last known transit data'**
   String get offlineBannerText;
+
+  /// No description provided for @demoBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo'**
+  String get demoBadge;
+
+  /// No description provided for @demoDataNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulated demo data'**
+  String get demoDataNotice;
+
+  /// No description provided for @assistantTalkToPerson112.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to a person (112)'**
+  String get assistantTalkToPerson112;
+
+  /// No description provided for @assistantEmergency112.
+  ///
+  /// In en, this message translates to:
+  /// **'Emergency: 112'**
+  String get assistantEmergency112;
 }
 
 class _AppLocalizationsDelegate

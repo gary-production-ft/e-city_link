@@ -458,4 +458,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offlineBannerText =>
       'Offline mode — showing last known transit data';
+
+  @override
+  String get demoBadge => 'Demo';
+
+  @override
+  String get demoDataNotice => 'Simulated demo data';
+
+  @override
+  String get assistantTalkToPerson112 => 'Talk to a person (112)';
+
+  @override
+  String get assistantEmergency112 => 'Emergency: 112';
 }

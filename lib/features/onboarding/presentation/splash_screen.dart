@@ -44,9 +44,10 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
     );
     _controller.forward();
 
-    _navTimer = Timer(const Duration(milliseconds: 1400), () {
+    _navTimer = Timer(const Duration(milliseconds: 1400), () async {
+      final bool completed =
+          await ref.read(onboardingCompletedProvider.notifier).ensureLoaded();
       if (!mounted) return;
-      final bool completed = ref.read(onboardingCompletedProvider);
       if (completed) {
         context.goNamed(AppRoutes.homeName);
       } else {

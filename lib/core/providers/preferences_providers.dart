@@ -4,19 +4,23 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Persisted onboarding completion state.
 class OnboardingNotifier extends Notifier<bool> {
   static const String _key = 'onboarding_completed';
+  Future<bool>? _loadFuture;
 
   @override
   bool build() {
-    _restore();
+    _loadFuture = _restore();
     return false;
   }
 
-  Future<void> _restore() async {
+  Future<bool> ensureLoaded() => _loadFuture ??= _restore();
+
+  Future<bool> _restore() async {
     final SharedPreferences prefs = await SharedPreferences.getInstance();
     final bool completed = prefs.getBool(_key) ?? false;
     if (completed != state) {
       state = completed;
     }
+    return completed;
   }
 
   Future<void> complete() async {
